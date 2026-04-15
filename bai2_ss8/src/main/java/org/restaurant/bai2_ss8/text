@@ -1,0 +1,13 @@
+Phân tích nguyên nhân lỗi 400 Bad Request
+BindingResult.hasErrors() không được thực thi vì request đã lỗi trước khi Controller method chạy.
+Trong Spring MVC, khi sử dụng @Valid, nếu dữ liệu không hợp lệ thì Spring sẽ thực hiện Bean Validation
+ngay trong quá trình binding request.
+BindingResult phải đặt ngay sau tham số được validate (@Valid EmployeeDto).
+Khi BindingResult đặt sai vị trí, Spring không tìm thấy đối tượng BindingResult tương ứng với object validation.
+
+Spring sẽ ném ra exception: -> MethodArgumentNotValidException
+Vì exception không được xử lý trong Controller, Spring Boot trả về mặc định:
+
+→ HTTP 400 Bad Request
+
+Do không có view được return nên trình duyệt hiển thị trang trắng (Whitelabel Error Page).
